@@ -57,8 +57,6 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
 
 ### Callbacks and Promises
 
-### Callbacks and Promises
-
 All methods listed in this document that accept a callback also return a `Promise`. You may use either callbacks or
 promises.
 
