@@ -1,5 +1,3 @@
-# SteamChatRoomClient
-
 Available as a `chat` property on every `SteamUser` instance, `SteamChatRoomClient` is how you can interact
 programmatically with "new Steam chat", including the new chat rooms.
 
