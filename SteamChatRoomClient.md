@@ -15,43 +15,43 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
 
 - [Concepts](#concepts-)
         - [Callbacks and Promises](#callbacks-and-promises)
-	- [Ordinal](#ordinal)
-	- [Chat Rooms vs. Chat Room Groups vs. Steam Groups](#chat-rooms-vs-chat-room-groups-vs-steam-groups)
+    - [Ordinal](#ordinal)
+    - [Chat Rooms vs. Chat Room Groups vs. Steam Groups](#chat-rooms-vs-chat-room-groups-vs-steam-groups)
 - [Standard Objects](#standard-objects-)
-	- [Chat Room Group Summary](#chat-room-group-summary)
-	- [Chat Room Group State](#chat-room-group-state)
-	- [User Chat Room Group State](#user-chat-room-group-state)
-	- [User Chat Room State](#user-chat-room-state)
-	- [Chat Room Group Header State](#chat-room-group-header-state)
-	- [Chat Room Member](#chat-room-member)
-	- [Chat Room State](#chat-room-state)
-	- [Chat Role](#chat-role)
-	- [Chat Role Actions](#chat-role-actions)
-	- [Incoming Friend Message](#incoming-friend-message)
-	- [Incoming Chat Message](#incoming-chat-message)
-	- [Chat Mentions](#chat-mentions)
-	- [Server Message](#server-message)
+    - [Chat Room Group Summary](#chat-room-group-summary)
+    - [Chat Room Group State](#chat-room-group-state)
+    - [User Chat Room Group State](#user-chat-room-group-state)
+    - [User Chat Room State](#user-chat-room-state)
+    - [Chat Room Group Header State](#chat-room-group-header-state)
+    - [Chat Room Member](#chat-room-member)
+    - [Chat Room State](#chat-room-state)
+    - [Chat Role](#chat-role)
+    - [Chat Role Actions](#chat-role-actions)
+    - [Incoming Friend Message](#incoming-friend-message)
+    - [Incoming Chat Message](#incoming-chat-message)
+    - [Chat Mentions](#chat-mentions)
+    - [Server Message](#server-message)
 - [Methods](#methods-)
-	- [getGroups(callback)](#getgroupscallback)
-	- [getInviteLinkInfo(linkUrl, callback)](#getinvitelinkinfolinkurl-callback)
-	- [getClanChatGroupInfo(clanSteamID, callback)](#getclanchatgroupinfoclansteamid-callback)
-	- [joinGroup(groupId\[, inviteCode\], callback)](#joingroupgroupid-invitecode-callback)
-	- [inviteUserToGroup(groupId, steamId\[, callback\])](#inviteusertogroupgroupid-steamid-callback)
-	- [sendFriendMessage(steamId, message\[, options\]\[, callback\])](#sendfriendmessagesteamid-message-options-callback)
-	- [sendFriendTyping(steamId\[, callback\])](#sendfriendtypingsteamid-callback)
-	- [sendChatMessage(groupId, chatId, message\[, callback\])](#sendchatmessagegroupid-chatid-message-callback)
-	- [deleteChatMessages(groupId, chatId, messages\[, callback\])](#deletechatmessagesgroupid-chatid-messages-callback)
-	- [kickUserFromGroup(groupId, steamId\[, expireTime\]\[, callback\])](#kickuserfromgroupgroupid-steamid-expiretime-callback)
-	- [getChatMessageHistory(groupId, chatId\[, options\], callback)](#getchatmessagehistorygroupid-chatid-options-callback)
+    - [getGroups(callback)](#getgroupscallback)
+    - [getInviteLinkInfo(linkUrl, callback)](#getinvitelinkinfolinkurl-callback)
+    - [getClanChatGroupInfo(clanSteamID, callback)](#getclanchatgroupinfoclansteamid-callback)
+    - [joinGroup(groupId\[, inviteCode\], callback)](#joingroupgroupid-invitecode-callback)
+    - [inviteUserToGroup(groupId, steamId\[, callback\])](#inviteusertogroupgroupid-steamid-callback)
+    - [sendFriendMessage(steamId, message\[, options\]\[, callback\])](#sendfriendmessagesteamid-message-options-callback)
+    - [sendFriendTyping(steamId\[, callback\])](#sendfriendtypingsteamid-callback)
+    - [sendChatMessage(groupId, chatId, message\[, callback\])](#sendchatmessagegroupid-chatid-message-callback)
+    - [deleteChatMessages(groupId, chatId, messages\[, callback\])](#deletechatmessagesgroupid-chatid-messages-callback)
+    - [kickUserFromGroup(groupId, steamId\[, expireTime\]\[, callback\])](#kickuserfromgroupgroupid-steamid-expiretime-callback)
+    - [getChatMessageHistory(groupId, chatId\[, options\], callback)](#getchatmessagehistorygroupid-chatid-options-callback)
 - [Events](#events-)
-	- [friendMessage](#friendmessage)
-	- [friendMessageEcho](#friendmessageecho)
-	- [friendTyping](#friendtyping)
-	- [friendTypingEcho](#friendtypingecho)
-	- [friendLeftConversation](#friendleftconversation)
-	- [friendLeftConversationEcho](#friendleftconversationecho)
-	- [chatMessage](#chatmessage)
-	- [chatMessagesModified](#chatmessagesmodified)
+    - [friendMessage](#friendmessage)
+    - [friendMessageEcho](#friendmessageecho)
+    - [friendTyping](#friendtyping)
+    - [friendTypingEcho](#friendtypingecho)
+    - [friendLeftConversation](#friendleftconversation)
+    - [friendLeftConversationEcho](#friendleftconversationecho)
+    - [chatMessage](#chatmessage)
+    - [chatMessagesModified](#chatmessagesmodified)
 
 ## Concepts [^](#table-of-contents)
 
@@ -227,25 +227,25 @@ Steam groups and chat room groups are entirely separate things, linked only by
 
 ### getGroups(callback)
 - `callback` - Called when the request completes
-	- `err` - An `Error` object on failure, or `null` on success
-	- `response` - The response object
-		- `chat_room_groups` - An object where keys are numeric chat room group IDs and values are objects with these keys:
-			- `group_summary` - A [Chat Room Group Summary](#chat-room-group-summary) object
-			- `group_state` - A [Chat Room Group State](#chat-room-group-state) object
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - The response object
+        - `chat_room_groups` - An object where keys are numeric chat room group IDs and values are objects with these keys:
+            - `group_summary` - A [Chat Room Group Summary](#chat-room-group-summary) object
+            - `group_state` - A [Chat Room Group State](#chat-room-group-state) object
 
 Returns a list of all chat room groups you are a member of.
 
 ### getInviteLinkInfo(linkUrl, callback)
 - `linkUrl` - The full invite link URL for a group chat (e.g. `https://s.team/chat/abcdefg`)
 - `callback` - Called when the request completes
-	- `err` - An `Error` object on failure, or `null` on success
-	- `response` - The response object
-		- `invite_code` - The invite code from the link
-		- `steamid_sender` - A `SteamID` object containing the ID of the person who created the invite link
-		- `time_expires` - A `Date` object containing the time when this invite link expires
-		- `group_summary` - A [Chat Room Group Summary](#chat-room-group-summary) object
-		- `time_kick_expire` - A `Date` object containing the time when your kick from this group will expire, or `null` if you aren't on a kick cooldown
-		- `banned` - `true` if you are banned from this group
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - The response object
+        - `invite_code` - The invite code from the link
+        - `steamid_sender` - A `SteamID` object containing the ID of the person who created the invite link
+        - `time_expires` - A `Date` object containing the time when this invite link expires
+        - `group_summary` - A [Chat Room Group Summary](#chat-room-group-summary) object
+        - `time_kick_expire` - A `Date` object containing the time when your kick from this group will expire, or `null` if you aren't on a kick cooldown
+        - `banned` - `true` if you are banned from this group
 
 Gets details about a chat room group from an invite link. If the provided invite link is not valid, you will get an
 `Error` with message `"Invalid invite link"`.
@@ -253,9 +253,9 @@ Gets details about a chat room group from an invite link. If the provided invite
 ### getClanChatGroupInfo(clanSteamID, callback)
 - `clanSteamID` - The group's `SteamID` or a string that can parse into one
 - `callback` - Called when the request completes
-	- `err` - An `Error` object on failure, or `null` on success
-	- `response` - The response object
-		- `chat_group_summary` - A [Chat Room Group Summary](#chat-room-group-summary) object
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - The response object
+        - `chat_group_summary` - A [Chat Room Group Summary](#chat-room-group-summary) object
 
 Get details about a clan (Steam group)'s chat room group. The returned summary includes the group's chat room group ID,
 which you can use with [joinGroup](#joingroupgroupid-invitecode-callback) to join that group chat. You do not need
@@ -265,10 +265,10 @@ an invite code to join a Steam group chat that you have access to.
 - `groupId` - The chat group ID you want to join (`group_summary.chat_group_id` in `getInviteLinkInfo` response)
 - `inviteCode` - The invite code you were provided to join this group. Not necessary if you're joining the chat room for a Steam group you have access to.
 - `callback` - Called when the request completes
-	- `err` - An `Error` object on failure, or `null` on success
-	- `response` - The response object
-		- `state` - A [Chat Room Group State](#chat-room-group-state) object
-		- `user_chat_state` - A [User Chat Room Group State](#user-chat-room-group-state) object
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - The response object
+        - `state` - A [Chat Room Group State](#chat-room-group-state) object
+        - `user_chat_state` - A [User Chat Room Group State](#user-chat-room-group-state) object
 
 Requests to join a chat room group. If the provided group ID or invite code are not valid, you will get an `Error` with
 message `"Invalid group ID or invite code"`.
@@ -277,7 +277,7 @@ message `"Invalid group ID or invite code"`.
 - `groupId` - The chat group ID you want to invite a friend to
 - `steamId` - Your friend's `SteamID` object, or a string that can parse into one
 - `callback` - Optional. Called when the request completes
-	- `err` - An `Error` object on failure, or `null` on success
+    - `err` - An `Error` object on failure, or `null` on success
 
 Invites a Steam friend to join a chat room group. You must have permission to do so.
 
@@ -287,21 +287,21 @@ Always returns success, even if you don't have permission to send this invite.
 - `steamId` - The SteamID of your friend, as a `SteamID` object or a string that can parse into one
 - `message` - The string message you want to send
 - `options` - Optional. An object containing zero or more of these properties:
-	- `chatEntryType` - A value from [EChatEntryType](https://github.com/DoctorMcKay/node-steam-user/blob/master/enums/EChatEntryType.js). Defaults to `ChatMsg`.
-	- `containsBbCode` - `true` to allow the Steam server to parse /commands (default `true`)
+    - `chatEntryType` - A value from [EChatEntryType](https://github.com/DoctorMcKay/node-steam-user/blob/master/enums/EChatEntryType.js). Defaults to `ChatMsg`.
+    - `containsBbCode` - `true` to allow the Steam server to parse /commands (default `true`)
 - `callback` - Optional. Called when the request completes
-	- `err` - An `Error` object on failure, or `null` on success
-	- `response` - The response object
-		- `modified_message` - A string containing the message as it will be broadcast to the other user. If any /commands got parsed and turned into BBCode, you'll see that BBCode here.
-		- `server_timestamp` - A `Date` object containing the timestamp the server gave to this message.
-		- `ordinal` - This message's [ordinal](#ordinal)
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - The response object
+        - `modified_message` - A string containing the message as it will be broadcast to the other user. If any /commands got parsed and turned into BBCode, you'll see that BBCode here.
+        - `server_timestamp` - A `Date` object containing the timestamp the server gave to this message.
+        - `ordinal` - This message's [ordinal](#ordinal)
 
 Sends a chat message to a friend.
 
 ### sendFriendTyping(steamId[, callback])
 - `steamId` - The SteamID of your friend, as a `SteamID` object or a string that can parse into one
 - `callback` - Optional. Called when the request completes
-	- `err` - An `Error` object on failure, or `null` on success
+    - `err` - An `Error` object on failure, or `null` on success
 
 Notifies a friend that you are typing a chat message to them.
 
@@ -310,11 +310,11 @@ Notifies a friend that you are typing a chat message to them.
 - `chatId` - The ID of the chat room (channel) you want to send this message to
 - `message` - Your actual message text
 - `callback` - Optional. Called when the request completes
-	- `err` - An `Error` object on failure, or `null` on success
-	- `response` - The response object
-		- `modified_message` - A string containing the message as it will be broadcast to the other user. If any /commands got parsed and turned into BBCode, you'll see that BBCode here.
-		- `server_timestamp` - A `Date` object containing the timestamp the server gave to this message.
-		- `ordinal` - This message's [ordinal](#ordinal)
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - The response object
+        - `modified_message` - A string containing the message as it will be broadcast to the other user. If any /commands got parsed and turned into BBCode, you'll see that BBCode here.
+        - `server_timestamp` - A `Date` object containing the timestamp the server gave to this message.
+        - `ordinal` - This message's [ordinal](#ordinal)
 
 Sends a chat message to a chat channel.
 
@@ -322,10 +322,10 @@ Sends a chat message to a chat channel.
 - `groupId` - The ID of the chat room group you want to delete a message from
 - `chatId` - The ID of the chat room (channel) you want to delete a message from
 - `messages` - An array of objects with these properties:
-	- `server_timestamp` - Either a `Date` or a numeric Unix timestamp (you may also name this property `timestamp`)
-	- `ordinal` - The ordinal of the message you want to delete. May be omitted if 0.
+    - `server_timestamp` - Either a `Date` or a numeric Unix timestamp (you may also name this property `timestamp`)
+    - `ordinal` - The ordinal of the message you want to delete. May be omitted if 0.
 - `callback` - Optional. Called when the request completes
-	- `err` - An `Error` object on failure, or `null` on success
+    - `err` - An `Error` object on failure, or `null` on success
 
 Deletes some messages from a chat room, provided you have access. Note that the message sender gets no indication that
 their message was deleted, but everyone else sees [MESSAGE DELETED].
@@ -337,7 +337,7 @@ Always returns success, even if you don't have permission to delete the messages
 - `steamId` - The `SteamID` object for the user you want to kick, or a string that can parse into one
 - `expireTime` - A `Date` object or numeric Unix timestamp for when the user should be permitted to rejoin. Omit to allow them to rejoin immediately (provided they have an invite link)
 - `callback` - Optional. Called when the request completes
-	- `err` - An `Error` object on failure, or `null` on success
+    - `err` - An `Error` object on failure, or `null` on success
 
 Kicks a user from a chat room group, provided you have access to do so.
 
@@ -347,22 +347,22 @@ Always returns success, even if you don't have permission to kick the user in qu
 - `groupId` - The ID of the chat room group you want history in
 - `chatId` - The ID of the chat room (channel) you want history in
 - `options` - Optional. An object containing zero or more of these properties
-	- `maxCount` - The maximum number of messages to return. Default 100.
-	- `lastTime` - The latest timestamp you want messages for, as a `Date` object or Unix timestamp.
-	- `lastOrdinal` - The last ordinal you want messages for.
-	- `startTime` - The earliest timestamp you want messages for, as a `Date` object or Unix timestamp.
-	- `startOrdinal` - The first ordinal you want messages for.
+    - `maxCount` - The maximum number of messages to return. Default 100.
+    - `lastTime` - The latest timestamp you want messages for, as a `Date` object or Unix timestamp.
+    - `lastOrdinal` - The last ordinal you want messages for.
+    - `startTime` - The earliest timestamp you want messages for, as a `Date` object or Unix timestamp.
+    - `startOrdinal` - The first ordinal you want messages for.
 - `callback` - Called when the request completes
-	- `err` - An `Error` object on failure, or `null` on success
-	- `response` - The response object
-		- `messages` - An array of objects with these properties
-			- `sender` - A `SteamID` object
-			- `server_timestamp` - A `Date` object for the message's timestamp
-			- `ordinal` - The message's ordinal
-			- `message` - The message text
-			- `server_message` - An optional [Server Message](#server-message) object
-			- `deleted` - Boolean indicating whether the message is deleted
-		- `more_available` - Boolean
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - The response object
+        - `messages` - An array of objects with these properties
+            - `sender` - A `SteamID` object
+            - `server_timestamp` - A `Date` object for the message's timestamp
+            - `ordinal` - The message's ordinal
+            - `message` - The message text
+            - `server_message` - An optional [Server Message](#server-message) object
+            - `deleted` - Boolean indicating whether the message is deleted
+        - `more_available` - Boolean
 
 Retrieves chat message history from a chat room group.
 
@@ -411,11 +411,11 @@ Emitted when a message is sent to a chat room you're in.
 
 ### chatMessagesModified
 - `details` - An object containing these properties
-	- `chat_group_id` - The ID of the chat room group containing the modified messages
-	- `chat_id` - The ID of the chat room (channel) containing the modified messages
-	- `messages` - An array of objects containing these properties
-		- `server_timestamp` - A `Date` object for the timestamp of the message in question
-		- `ordinal` - The ordinal of the message in question
-		- `deleted` - Boolean determining if the message was deleted
+    - `chat_group_id` - The ID of the chat room group containing the modified messages
+    - `chat_id` - The ID of the chat room (channel) containing the modified messages
+    - `messages` - An array of objects containing these properties
+        - `server_timestamp` - A `Date` object for the timestamp of the message in question
+        - `ordinal` - The ordinal of the message in question
+        - `deleted` - Boolean determining if the message was deleted
 
 Emitted when chat messages are modified (deleted) in a chat room you're in.
