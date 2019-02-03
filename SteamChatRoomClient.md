@@ -14,6 +14,7 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
 ## Table of Contents
 
 - [Concepts](#concepts-)
+        - [Callbacks and Promises](#callbacks-and-promises)
 	- [Ordinal](#ordinal)
 	- [Chat Rooms vs. Chat Room Groups vs. Steam Groups](#chat-rooms-vs-chat-room-groups-vs-steam-groups)
 - [Standard Objects](#standard-objects-)
@@ -53,6 +54,18 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
 	- [chatMessagesModified](#chatmessagesmodified)
 
 ## Concepts [^](#table-of-contents)
+
+### Callbacks and Promises
+
+### Callbacks and Promises
+
+All methods listed in this document that accept a callback also return a `Promise`. You may use either callbacks or
+promises.
+
+All promises (which return any data at all) return a single object containing one or more properties. This object is the same as the object returned in the callback for that method, as documented here.
+
+Some methods indicate that their callback is required or optional. **You are never required to use callbacks over
+promises**, but if a callback is listed as optional then an unhandled promise rejection will not raise a warning/error. If a callback is listed as required and you neither supply a callback nor handle the promise rejection, then a promise rejection will raise a warning, and eventually a crash in a future Node.js release.
 
 ### Ordinal
 
