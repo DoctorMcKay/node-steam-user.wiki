@@ -14,7 +14,7 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
 ## Table of Contents
 
 - [Concepts](#concepts-)
-        - [Callbacks and Promises](#callbacks-and-promises)
+    - [Callbacks and Promises](#callbacks-and-promises)
     - [Ordinal](#ordinal)
     - [Chat Rooms vs. Chat Room Groups vs. Steam Groups](#chat-rooms-vs-chat-room-groups-vs-steam-groups)
 - [Standard Objects](#standard-objects-)
