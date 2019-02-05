@@ -2,4 +2,5 @@ Most documentation for `steam-user` is located in [the readme file](https://gith
 
 - [Steam App Auth](Steam-App-Auth)
 - [Steam CDN Client](Steam-CDN-Client)
+- [Game Coordinator Interaction](Game-Coordinator)
 - [New Steam Chat](SteamChatRoomClient)
