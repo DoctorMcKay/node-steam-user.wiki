@@ -87,8 +87,6 @@ Steam groups and chat room groups are entirely separate things, linked only by
 
 ### Parsed BBCode
 
-### Parsed BBCode
-
 As of v4.1.0, BBCode is automatically parsed in incoming chat messages and modified outgoing messages. The parsed BBCode
 is available as a `message_bbcode_parsed` property of relevant objects. That property contains an array. Each element in
 the array is either a string or an object with these properties:
