@@ -332,7 +332,7 @@ Returns a list of all chat room groups you are a member of.
     - `response` - The response object
         - `invite_code` - The invite code from the link
         - `steamid_sender` - A `SteamID` object containing the ID of the person who created the invite link
-        - `time_expires` - A `Date` object containing the time when this invite link expires
+        - `time_expires` - A `Date` object containing the time when this invite link expires. `null` if the link does not expire.
         - `group_summary` - A [Chat Room Group Summary](#chat-room-group-summary) object
         - `time_kick_expire` - A `Date` object containing the time when your kick from this group will expire, or `null` if you aren't on a kick cooldown
         - `banned` - `true` if you are banned from this group
