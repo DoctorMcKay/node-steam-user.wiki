@@ -446,10 +446,11 @@ Always returns success, even if you don't have permission to kick the user in qu
             - `ordinal` - This message's ordinal
             - `message` - The message text
             - `message_bbcode_parsed` - If `wantBbcode` was true, this is the [parsed BBCode](#parsed-bbcode) for this message. `null` otherwise.
+        - `more_available` - Boolean indicating whether there are more chat messages that you can retrieve
 
 **v4.5.0 or later is required to use this method**
 
-Retrieves recent chat messages with a Steam friend.
+Retrieves recent chat messages with a Steam friend. Messages are returned sorted newest-to-oldest, so calling this without any options will return your 100 most recent messages with the given Steam friend.
 
 ### getChatMessageHistory(groupId, chatId[, options], callback)
 - `groupId` - The ID of the chat room group you want history in
