@@ -48,6 +48,8 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
     - [kickUserFromGroup(groupId, steamId\[, expireTime\]\[, callback\])](#kickuserfromgroupgroupid-steamid-expiretime-callback)
     - [getFriendMessageHistory(friendSteamId\[, options\], callback)](#getfriendmessagehistoryfriendsteamid-options-callback)
     - [getChatMessageHistory(groupId, chatId\[, options\], callback)](#getchatmessagehistorygroupid-chatid-options-callback)
+    - [ackFriendMessage(friendSteamId, timestamp)](#ackfriendmessagefriendsteamid-timestamp)
+    - [ackChatMessage(chatGroupId, chatId, timestamp)](#ackchatmessagechatgroupid-chatid-timestamp)
 - [Events](#events-)
     - [friendMessage](#friendmessage)
     - [friendMessageEcho](#friendmessageecho)
@@ -511,6 +513,23 @@ Retrieves recent chat messages with a Steam friend. Messages are returned sorted
         - `more_available` - Boolean
 
 Retrieves chat message history from a chat room group.
+
+### ackFriendMessage(friendSteamId, timestamp)
+- `friendSteamId` - A `SteamID` object or a string which can parse into one
+- `timestamp` - Either a `Date` object or a Unix timestamp for the newest message you want to mark as read
+
+**v4.5.0 or later is required to use this method**
+
+Acknowledges (marks as read) a message sent by a Steam friend. The timestamp you provide should be the timestamp of the newest chat message you have received, and it will mark all older chat messages as read. You must call this every time you receive a friend message or else your unread messages will pile up in [`offlineMessages`](https://github.com/DoctorMcKay/node-steam-user#offlinemessages).
+
+### ackChatMessage(chatGroupId, chatId, timestamp)
+- `chatGroupId` - The ID of the chat group in question
+- `chatId` - The ID of the chat room (channel) in question
+- `timestamp` - Either a `Date` object or a Unix timestamp for the newest message you want to mark as read
+
+**v4.5.0 or later is required to use this method**
+
+Acknowledges (marks as read) a message sent to a chat room. The timestamp you provide should be the timestamp of the newest chat message you have received, and it will mark all older chat messages as read. If the timestamp you provide is the timestamp of the latest message in the channel, the channel unread indicator will disappear in the Steam client.
 
 ## Events [^](#table-of-contents)
 
