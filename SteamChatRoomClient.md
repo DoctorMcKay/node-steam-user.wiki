@@ -38,6 +38,9 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
     - [getClanChatGroupInfo(clanSteamID, callback)](#getclanchatgroupinfoclansteamid-callback)
     - [joinGroup(groupId\[, inviteCode\], callback)](#joingroupgroupid-invitecode-callback)
     - [inviteUserToGroup(groupId, steamId\[, callback\])](#inviteusertogroupgroupid-steamid-callback)
+    - [createInviteLink(groupId\[, options\], callback)])(#createinvitelinkgroupid-options-callback)
+    - [getGroupInviteLinks(groupId, callback)])(#getgroupinvitelinksgroupid-callback)
+    - [deleteInviteLink(linkUrl, callback)])(#deleteinvitelinklinkurl-callback)
     - [sendFriendMessage(steamId, message\[, options\]\[, callback\])](#sendfriendmessagesteamid-message-options-callback)
     - [sendFriendTyping(steamId\[, callback\])](#sendfriendtypingsteamid-callback)
     - [sendChatMessage(groupId, chatId, message\[, callback\])](#sendchatmessagegroupid-chatid-message-callback)
@@ -366,7 +369,45 @@ message `"Invalid group ID or invite code"`.
 
 Invites a Steam friend to join a chat room group. You must have permission to do so.
 
-Always returns success, even if you don't have permission to send this invite.
+### createInviteLink(groupId[, options], callback)
+- `groupId` - The ID of the chat room group you want an invite link for
+- `options` - Optional. An object containing zero or more of the following properties:
+    - `secondsValid` - The number of seconds for which this link should be valid. Use 0 to never expire this link. Steam will only accept the intervals that are available in the official Steam client (never, one hour, one day). Default one hour (3600).
+    - `voiceChatId` - Provide the ID of a voice chat room here, and people who use this invite link will be automatically joined to that voice chat room.
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - The response object
+        - `invite_code` - The code from the invite link
+        - `invite_url` - The full invite link URL
+        - `seconds_valid` - The number of seconds for which this link is valid. `null` if it never expires.
+
+**v4.5.0 or later is required to use this method**
+
+Creates a new invite link for a chat room group, provided you have permission to do so.
+
+### getGroupInviteLinks(groupId, callback)
+- `groupId` - The ID of the chat room group in question
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - The response object
+        - `invite_links` - An array of objects
+            - `invite_code` - The code from the invite link
+            - `invite_url` - The full invite link URL
+            - `time_expires` - A `Date` object for when this invite link expires, or `null` if it never expires
+            - `chat_id` - The ID of the voice chat which people who use this invite link will auto-join. The official Steam client appears to fill in a text chat room ID here, but it appears to have no effect if the ID is a text chat.
+
+**v4.5.0 or later is required to use this method**
+
+Retrieves a list of all active invite links for a given chat room group, provided you have permission to do so.
+
+### deleteInviteLink(linkUrl, callback)
+- `linkUrl` - The full invite link URL you want to delete
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+
+**v4.5.0 or later is required to use this method**
+
+Revokes and deletes an invite link, provided you have permission to do so.
 
 ### sendFriendMessage(steamId, message[, options][, callback])
 - `steamId` - The SteamID of your friend, as a `SteamID` object or a string that can parse into one
@@ -415,8 +456,6 @@ Sends a chat message to a chat channel.
 Deletes some messages from a chat room, provided you have access. Note that the message sender gets no indication that
 their message was deleted, but everyone else sees [MESSAGE DELETED].
 
-Always returns success, even if you don't have permission to delete the messages in question or you provided bad timestamps/ordinals.
-
 ### kickUserFromGroup(groupId, steamId[, expireTime][, callback])
 - `groupId` - The ID of the chat room group you want to kick someone from
 - `steamId` - The `SteamID` object for the user you want to kick, or a string that can parse into one
@@ -425,8 +464,6 @@ Always returns success, even if you don't have permission to delete the messages
     - `err` - An `Error` object on failure, or `null` on success
 
 Kicks a user from a chat room group, provided you have access to do so.
-
-Always returns success, even if you don't have permission to kick the user in question. 
 
 ### getFriendMessageHistory(friendSteamId[, options], callback)
 - `friendSteamId` - Your friend's SteamID, as a `SteamID` object or a string that can parse into one
