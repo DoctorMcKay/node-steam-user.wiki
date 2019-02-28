@@ -43,6 +43,7 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
     - [sendChatMessage(groupId, chatId, message\[, callback\])](#sendchatmessagegroupid-chatid-message-callback)
     - [deleteChatMessages(groupId, chatId, messages\[, callback\])](#deletechatmessagesgroupid-chatid-messages-callback)
     - [kickUserFromGroup(groupId, steamId\[, expireTime\]\[, callback\])](#kickuserfromgroupgroupid-steamid-expiretime-callback)
+    - [getFriendMessageHistory(friendSteamId\[, options\], callback)](#getfriendmessagehistoryfriendsteamid-options-callback)
     - [getChatMessageHistory(groupId, chatId\[, options\], callback)](#getchatmessagehistorygroupid-chatid-options-callback)
 - [Events](#events-)
     - [friendMessage](#friendmessage)
@@ -426,6 +427,29 @@ Always returns success, even if you don't have permission to delete the messages
 Kicks a user from a chat room group, provided you have access to do so.
 
 Always returns success, even if you don't have permission to kick the user in question. 
+
+### getFriendMessageHistory(friendSteamId[, options], callback)
+- `friendSteamId` - Your friend's SteamID, as a `SteamID` object or a string that can parse into one
+- `options` - Optional. An object with zero or more of these properties:
+    - `maxCount` - The maximum number of messages you want to retrieve. Default 100.
+    - `wantBbcode` - Specify whether you want BBCode in the messages you retrieve. Default true.
+    - `startTime` - A `Date` object or Unix timestamp for the oldest message you want to retrieve (note that messages are retrieved sorted newest to oldest, so this just limits how far back you can go). Default the beginning of time.
+    - `startOrdinal` - The ordinal of the oldest message you want to retrieve. Default not specified.
+    - `lastTime` - A `Date` object or Unix timestamp for the newest message you want to retrieve. Default the end of time.
+    - `lastOrdinal` - The ordinal of the oldest message you want to retrieve. Default not specified.
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - The response object
+        - `messages` - An array of objects, each of which contains these properties:
+            - `sender` - The `SteamID` object for the message sender
+            - `server_timestamp` - A `Date` object for when this message was sent
+            - `ordinal` - This message's ordinal
+            - `message` - The message text
+            - `message_bbcode_parsed` - If `wantBbcode` was true, this is the [parsed BBCode](#parsed-bbcode) for this message. `null` otherwise.
+
+**v4.5.0 or later is required to use this method**
+
+Retrieves recent chat messages with a Steam friend.
 
 ### getChatMessageHistory(groupId, chatId[, options], callback)
 - `groupId` - The ID of the chat room group you want history in
