@@ -18,6 +18,7 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
     - [Ordinal](#ordinal)
     - [Chat Rooms vs. Chat Room Groups vs. Steam Groups](#chat-rooms-vs-chat-room-groups-vs-steam-groups)
     - [Parsed BBCode](#parsed-bbcode)
+    - [Mentioning a User](#mentioning-a-user)
 - [Standard Objects](#standard-objects-)
     - [Chat Room Group Summary](#chat-room-group-summary)
     - [Chat Room Group State](#chat-room-group-state)
@@ -175,6 +176,12 @@ Parses into:
 	}
 ]
 ```
+
+### Mentioning a User
+
+To mention a user in a chat room, use this BBCode: `[mention=accountid]@name[/mention]`
+
+The `accountid` should be the accountid portion of the target user's SteamID. If you have a `SteamID` object, it's the `accountid` property. If you have a string like `[U:1:46143802]`, the accountid is 46143802.
 
 ## Standard Objects [^](#table-of-contents)
 
