@@ -35,6 +35,7 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
     - [Server Message](#server-message)
 - [Methods](#methods-)
     - [getGroups(callback)](#getgroupscallback)
+    - [setSessionActiveGroups(groupIDs, callback)](#setsessionactivegroupsgroupids-callback)
     - [getInviteLinkInfo(linkUrl, callback)](#getinvitelinkinfolinkurl-callback)
     - [getClanChatGroupInfo(clanSteamID, callback)](#getclanchatgroupinfoclansteamid-callback)
     - [joinGroup(groupId\[, inviteCode\], callback)](#joingroupgroupid-invitecode-callback)
@@ -331,6 +332,18 @@ The `accountid` should be the accountid portion of the target user's SteamID. If
             - `group_state` - A [User Chat Room Group State](#user-chat-room-group-state) object
 
 Returns a list of all chat room groups you are a member of.
+
+### setSessionActiveGroups(groupIDs, callback)
+- `groupIDs` - An array of chat room group IDs
+- `callback` - Called when the request completes
+	- `err` - An `Error` object on failure, or `null` on success
+	- `response` - The response object
+		- `chat_room_groups` - An object where keys are numeric chat room group IDs and values are [Chat Room Group State](#chat-room-group-state) objects
+
+**v4.8.0 or later is required to use this method**
+
+Tells Steam which chat room groups you have open in your current client session. The official client sends this when a
+chat room group is opened or closed. Also returns [Chat Room Group State](#chat-room-group-state) data.
 
 ### getInviteLinkInfo(linkUrl, callback)
 - `linkUrl` - The full invite link URL for a group chat (e.g. `https://s.team/chat/abcdefg`)
