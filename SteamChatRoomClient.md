@@ -328,7 +328,7 @@ The `accountid` should be the accountid portion of the target user's SteamID. If
     - `response` - The response object
         - `chat_room_groups` - An object where keys are numeric chat room group IDs and values are objects with these keys:
             - `group_summary` - A [Chat Room Group Summary](#chat-room-group-summary) object
-            - `group_state` - A [Chat Room Group State](#chat-room-group-state) object
+            - `group_state` - A [User Chat Room Group State](#user-chat-room-group-state) object
 
 Returns a list of all chat room groups you are a member of.
 
