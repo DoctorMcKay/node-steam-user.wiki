@@ -48,6 +48,7 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
     - [sendChatMessage(groupId, chatId, message\[, callback\])](#sendchatmessagegroupid-chatid-message-callback)
     - [deleteChatMessages(groupId, chatId, messages\[, callback\])](#deletechatmessagesgroupid-chatid-messages-callback)
     - [kickUserFromGroup(groupId, steamId\[, expireTime\]\[, callback\])](#kickuserfromgroupgroupid-steamid-expiretime-callback)
+    - [getActiveFriendMessageSessions(\[options\], callback)](#getactivefriendmessagesessionsoptions-callback)
     - [getFriendMessageHistory(friendSteamId\[, options\], callback)](#getfriendmessagehistoryfriendsteamid-options-callback)
     - [getChatMessageHistory(groupId, chatId\[, options\], callback)](#getchatmessagehistorygroupid-chatid-options-callback)
     - [ackFriendMessage(friendSteamId, timestamp)](#ackfriendmessagefriendsteamid-timestamp)
@@ -487,6 +488,24 @@ their message was deleted, but everyone else sees [MESSAGE DELETED].
 
 Kicks a user from a chat room group, provided you have access to do so.
 
+### getActiveFriendMessageSessions([options], callback)
+- `options` - Optional. An object containing zero or more of these properties:
+	- `conversationsSince` - Either a `Date` object or a number containing a Unix timestamp. If passed, only sessions that have had a message sent since this time are returned.
+- `callback` - Called when the request completes
+	- `err` - An `Error` object on failure, or `null` on success
+	- `response` - The response object
+		- `sessions` - An array of objects representing active chat sessions, each of which contains these properties:
+			- `steamid_friend` - The `SteamID` object for the friend
+			- `time_last_message` - A `Date` object for the time when the last message was sent in this session
+			- `time_last_view` - A `Date` object for the time when this session was last opened by you
+			- `unread_message_count` - How many unread messages are contained in this session
+		- `timestamp` - A `Date` object containing the current time. Pass this to `conversationsSince` if you want to poll for data.
+
+**v4.9.1 or later is required to use this method**
+
+Retrieves the list of your "active" (recent) friend chat sessions. In the official Steam client, these are the tabs
+that are auto-opened when you open a chat window.
+
 ### getFriendMessageHistory(friendSteamId[, options], callback)
 - `friendSteamId` - Your friend's SteamID, as a `SteamID` object or a string that can parse into one
 - `options` - Optional. An object with zero or more of these properties:
@@ -505,11 +524,14 @@ Kicks a user from a chat room group, provided you have access to do so.
             - `ordinal` - This message's ordinal
             - `message` - The message text
             - `message_bbcode_parsed` - If `wantBbcode` was true, this is the [parsed BBCode](#parsed-bbcode) for this message. `null` otherwise.
+            - `unread` - `true` if this message was sent by the other user and you have not yet acknowledged it using [ackFriendMessage](#ackfriendmessagefriendsteamid-timestamp)
         - `more_available` - Boolean indicating whether there are more chat messages that you can retrieve
 
-**v4.5.0 or later is required to use this method**
+**v4.5.0 or later is required to use this method**  
+**v4.9.1 or later is required to use the `unread` property**
 
-Retrieves recent chat messages with a Steam friend. Messages are returned sorted newest-to-oldest, so calling this without any options will return your 100 most recent messages with the given Steam friend.
+Retrieves recent chat messages with a Steam friend. Messages are returned sorted newest-to-oldest, so calling this
+without any options will return your 100 most recent messages with the given Steam friend.
 
 ### getChatMessageHistory(groupId, chatId[, options], callback)
 - `groupId` - The ID of the chat room group you want history in
