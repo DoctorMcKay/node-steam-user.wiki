@@ -48,6 +48,8 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
     - [sendChatMessage(groupId, chatId, message\[, callback\])](#sendchatmessagegroupid-chatid-message-callback)
     - [deleteChatMessages(groupId, chatId, messages\[, callback\])](#deletechatmessagesgroupid-chatid-messages-callback)
     - [kickUserFromGroup(groupId, steamId\[, expireTime\]\[, callback\])](#kickuserfromgroupgroupid-steamid-expiretime-callback)
+    - [getGroupBanList(groupId, callback)](#getgroupbanlistgroupid-callback)
+    - [setGroupUserBanList(groupId, userSteamId, banState\[, callback\])](#setgroupuserbanstategroupid-usersteamid-banstate-callback)
     - [getActiveFriendMessageSessions(\[options\], callback)](#getactivefriendmessagesessionsoptions-callback)
     - [getFriendMessageHistory(friendSteamId\[, options\], callback)](#getfriendmessagehistoryfriendsteamid-options-callback)
     - [getChatMessageHistory(groupId, chatId\[, options\], callback)](#getchatmessagehistorygroupid-chatid-options-callback)
@@ -487,6 +489,32 @@ their message was deleted, but everyone else sees [MESSAGE DELETED].
     - `err` - An `Error` object on failure, or `null` on success
 
 Kicks a user from a chat room group, provided you have access to do so.
+
+### getGroupBanList(groupId, callback)
+- `groupId` - The ID of the chat room group you want to retrieve the ban list for
+- `callback` - Called when the request completes
+	- `err` - An `Error` object on failure, or `null` on success
+	- `response` - The response object
+		- `bans` - An array of objects representing the bans for the chat group. Each object has these properties:
+			- `steamid` - A `SteamID` object for the user who was banned
+			- `steamid_actor` - A `SteamID` object for the user who banned them
+			- `time_banned` - A `Date` object for when the ban was issued
+			- `ban_reason` - Seemingly always an empty string as the Steam UI doesn't support ban reasons
+
+**v4.10.0 or later is required to use this method**
+
+Retrieves the ban list for a chat room group, provided you have access to do so.
+
+### setGroupUserBanState(groupId, userSteamId, banState[, callback])
+- `groupId` - The ID of the chat room group you want to ban/unban someone from
+- `userSteamId` - The SteamID of the user who you want to ban or unban, as a `SteamID` object or a string that can parse into one
+- `banState` - `true` to ban the user, or `false` to unban them
+- `callback` - Optional. Called when the request completes
+	- `err` - An `Error` object on failure, or `null` on success
+
+**v4.10.0 or later is required to use this method**
+
+Bans or unbans a user from a chat room group, provided you have access to do so.
 
 ### getActiveFriendMessageSessions([options], callback)
 - `options` - Optional. An object containing zero or more of these properties:
