@@ -234,6 +234,7 @@ The `accountid` should be the accountid portion of the target user's SteamID. If
 - `mobile_notification_level` - A value from [EChatRoomNotificationLevel](https://github.com/DoctorMcKay/node-steam-user/blob/master/enums/EChatRoomNotificationLevel.js)
 - `time_last_mention` - A `Date` object representing when you were last mentioned in this chat room. `null` if never.
 - `unread_indicator_muted` - `true` if you have muted the unread indicator for this room
+- `time_first_unread` - A `Date` object representing the oldest un-acknowledged message in this room (added in v4.11.0)
 
 ### Chat Room Group Header State
 
@@ -266,6 +267,8 @@ The `accountid` should be the accountid portion of the target user's SteamID. If
 - `members_in_voice` - An array of `SteamID` objects for who's in this room's voice chat
 - `time_last_message` - A `Date` object representing when the last message was sent to this room
 - `sort_order` - An integer determining how this room is sorted within its chat group
+- `last_message` - A string containing the text of the last message sent to this room (added in v4.11.0)
+- `steamid_last_message` A `SteamID` object representing the sender of the last message sent to this room (added in v4.11.0)
 
 ### Chat Role
 
@@ -311,6 +314,7 @@ The `accountid` should be the accountid portion of the target user's SteamID. If
 - `ordinal` - This message's ordinal
 - `mentions` - A [Chat Mentions](#chat-mentions) object, or `null`
 - `server_message` - A [Server Message](#server-message) object, or `null`
+- `chat_name` - A string containing the name of the chat room group this message was sent to
 
 ### Chat Mentions
 
