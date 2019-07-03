@@ -47,6 +47,9 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
     - [sendFriendTyping(steamId\[, callback\])](#sendfriendtypingsteamid-callback)
     - [sendChatMessage(groupId, chatId, message\[, callback\])](#sendchatmessagegroupid-chatid-message-callback)
     - [deleteChatMessages(groupId, chatId, messages\[, callback\])](#deletechatmessagesgroupid-chatid-messages-callback)
+    - [createChatRoom(groupId, name\[, options\]\[, callback\])](#createchatroomgroupid-name-options-callback)
+    - [renameChatRoom(groupId, chatId, newChatRoomName\[, callback\])](#renamechatroomgroupid-chatid-newchatroomname-callback)
+    - [deleteChatRoom(groupId, chatId\[, callback\])](#deletechatroomgroupid-chatid-callback)
     - [kickUserFromGroup(groupId, steamId\[, expireTime\]\[, callback\])](#kickuserfromgroupgroupid-steamid-expiretime-callback)
     - [getGroupBanList(groupId, callback)](#getgroupbanlistgroupid-callback)
     - [setGroupUserBanList(groupId, userSteamId, banState\[, callback\])](#setgroupuserbanstategroupid-usersteamid-banstate-callback)
@@ -484,6 +487,42 @@ Sends a chat message to a chat channel.
 
 Deletes some messages from a chat room, provided you have access. Note that the message sender gets no indication that
 their message was deleted, but everyone else sees [MESSAGE DELETED].
+
+### createChatRoom(groupId, name[, options][, callback])
+- `groupId` - The ID of the group in which you want to create a room
+- `name` - The name for your new room
+- `options` - Optional. An object containing zero or more of these properties:
+	- `isVoiceRoom` - `true` to make this a voice channel, `false` to make it a text channel. Default `false`.
+- `callback` - Optional. Called when the request completes.
+	- `err` - An `Error` object on failure, or `null` on success
+	- `response` - The response object
+		- `chat_room` - A [Chat Room State](#chat-room-state) object
+
+**v4.12.0 or later is required to use this method**
+
+Creates a new room in a chat room group, provided you have access to do so.
+
+### renameChatRoom(groupId, chatId, newChatRoomName[, callback])
+- `groupId` - The ID of the chat room group in which you want to rename a room
+- `chatId` - The ID of the chat room you want to rename
+- `newChatRoomName` - The new name for your chat room
+- `callback` - Optional. Called when the request completes.
+	- `err` - An `Error` object on failure, or `null` on success
+
+**v4.12.0 or later is required to use this method**
+
+Renames a chat room in a chat room group, provided you have access to do so.
+
+### deleteChatRoom(groupId, chatId[, callback])
+- `groupId` - The ID of the chat room group in which you want to delete a room
+- `chatId` - The ID of the chat room you want to delete
+- `callback` - Optional. Called when the request completes.
+	- `err` - An `Error` object on failure, or `null` on success
+
+**v4.12.0 or later is required to use this method**
+
+Deletes a chat room in a chat room group, provided you have access to do so. All of the chat room's chat history will be
+permanently lost.
 
 ### kickUserFromGroup(groupId, steamId[, expireTime][, callback])
 - `groupId` - The ID of the chat room group you want to kick someone from
