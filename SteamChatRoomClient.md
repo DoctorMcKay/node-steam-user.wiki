@@ -76,10 +76,13 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
 All methods listed in this document that accept a callback also return a `Promise`. You may use either callbacks or
 promises.
 
-All promises (which return any data at all) return a single object containing one or more properties. This object is the same as the object returned in the callback for that method, as documented here.
+All promises (which return any data at all) return a single object containing one or more properties. This object is the
+same as the object returned in the callback for that method, as documented here.
 
 Some methods indicate that their callback is required or optional. **You are never required to use callbacks over
-promises**, but if a callback is listed as optional then an unhandled promise rejection will not raise a warning/error. If a callback is listed as required and you neither supply a callback nor handle the promise rejection, then a promise rejection will raise a warning, and eventually a crash in a future Node.js release.
+promises**, but if a callback is listed as optional then an unhandled promise rejection will not raise a warning/error.
+If a callback is listed as required and you neither supply a callback nor handle the promise rejection, then a promise
+rejection will raise a warning, and eventually a crash in a future Node.js release.
 
 ### Ordinal
 
@@ -189,7 +192,8 @@ Parses into:
 
 To mention a user in a chat room, use this BBCode: `[mention=accountid]@name[/mention]`
 
-The `accountid` should be the accountid portion of the target user's SteamID. If you have a `SteamID` object, it's the `accountid` property. If you have a string like `[U:1:46143802]`, the accountid is 46143802.
+The `accountid` should be the accountid portion of the target user's SteamID. If you have a `SteamID` object, it's the
+`accountid` property. If you have a string like `[U:1:46143802]`, the accountid is 46143802.
 
 ## Standard Objects [^](#table-of-contents)
 
@@ -634,7 +638,9 @@ Retrieves chat message history from a chat room group.
 
 **v4.5.0 or later is required to use this method**
 
-Acknowledges (marks as read) a message sent by a Steam friend. The timestamp you provide should be the timestamp of the newest chat message you have received, and it will mark all older chat messages as read. You must call this every time you receive a friend message or else your unread messages will pile up in [`offlineMessages`](https://github.com/DoctorMcKay/node-steam-user#offlinemessages).
+Acknowledges (marks as read) a message sent by a Steam friend. The timestamp you provide should be the timestamp of the
+newest chat message you have received, and it will mark all older chat messages as read. You must call this every time
+you receive a friend message or else your unread messages will pile up in [`offlineMessages`](https://github.com/DoctorMcKay/node-steam-user#offlinemessages).
 
 ### ackChatMessage(chatGroupId, chatId, timestamp)
 - `chatGroupId` - The ID of the chat group in question
@@ -643,7 +649,9 @@ Acknowledges (marks as read) a message sent by a Steam friend. The timestamp you
 
 **v4.5.0 or later is required to use this method**
 
-Acknowledges (marks as read) a message sent to a chat room. The timestamp you provide should be the timestamp of the newest chat message you have received, and it will mark all older chat messages as read. If the timestamp you provide is the timestamp of the latest message in the channel, the channel unread indicator will disappear in the Steam client.
+Acknowledges (marks as read) a message sent to a chat room. The timestamp you provide should be the timestamp of the
+newest chat message you have received, and it will mark all older chat messages as read. If the timestamp you provide is
+the timestamp of the latest message in the channel, the channel unread indicator will disappear in the Steam client.
 
 ## Events [^](#table-of-contents)
 
