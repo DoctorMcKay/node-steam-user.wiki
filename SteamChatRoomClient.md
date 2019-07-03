@@ -52,7 +52,7 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
     - [deleteChatRoom(groupId, chatId\[, callback\])](#deletechatroomgroupid-chatid-callback)
     - [kickUserFromGroup(groupId, steamId\[, expireTime\]\[, callback\])](#kickuserfromgroupgroupid-steamid-expiretime-callback)
     - [getGroupBanList(groupId, callback)](#getgroupbanlistgroupid-callback)
-    - [setGroupUserBanList(groupId, userSteamId, banState\[, callback\])](#setgroupuserbanstategroupid-usersteamid-banstate-callback)
+    - [setGroupUserBanState(groupId, userSteamId, banState\[, callback\])](#setgroupuserbanstategroupid-usersteamid-banstate-callback)
     - [getActiveFriendMessageSessions(\[options\], callback)](#getactivefriendmessagesessionsoptions-callback)
     - [getFriendMessageHistory(friendSteamId\[, options\], callback)](#getfriendmessagehistoryfriendsteamid-options-callback)
     - [getChatMessageHistory(groupId, chatId\[, options\], callback)](#getchatmessagehistorygroupid-chatid-options-callback)
