@@ -67,6 +67,7 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
     - [friendLeftConversationEcho](#friendleftconversationecho)
     - [chatMessage](#chatmessage)
     - [chatMessagesModified](#chatmessagesmodified)
+    - [chatRoomGroupRoomsChange](#chatroomgrouproomschange)
 
 ## Concepts [^](#table-of-contents)
 
@@ -697,3 +698,14 @@ Emitted when a message is sent to a chat room you're in.
         - `deleted` - Boolean determining if the message was deleted
 
 Emitted when chat messages are modified (deleted) in a chat room you're in.
+
+### chatRoomGroupRoomsChange
+- `details` - An object containing these properties
+	- `chat_group_id` - The ID of the chat room group whose rooms changed
+	- `default_chat_id` - The ID of the default room ("home channel") for this group
+	- `chat_rooms` - An array of [Chat Room State](#chat-room-state) objects
+
+**v4.12.0 or later is required to use this event**
+
+Emitted when the chat rooms change for a chat room group that you're a member of. For example, a room may have been added,
+renamed, or deleted. The `details` object contains the new metadata and chat room list for this group.
