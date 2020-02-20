@@ -43,8 +43,7 @@ const SteamUser = require('steam-user');
 let parsed = SteamUser.parseAppTicket(ticket);
 ```
 
-Parses an app ticket. Currently this can only parse full tickets, i.e. app ownership tickets won't work.
-If you don't know the difference, it probably doesn't matter to you.
+Parses an app ticket. You can either parse a full appticket (GC token + session header + ownership ticket), or just an ownership ticket.
 
 On success, returns an object containing these properties:
 - `authTicket` - A Buffer containing the part of the ticket that's sent to Steam for validation
