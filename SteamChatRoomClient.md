@@ -1,7 +1,7 @@
 Available as a `chat` property on every `SteamUser` instance, `SteamChatRoomClient` is how you can interact
 programmatically with "new Steam chat", including the new chat rooms.
 
-Unlike most `SteamUser` methods and events, these are all only available from the `SteamChatRoomProperty` via the `chat`
+Unlike most `SteamUser` methods and events, these are all only available from the `SteamChatRoomClient` via the `chat`
 property. For example:
 
 ```js
