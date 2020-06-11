@@ -306,6 +306,7 @@ The `accountid` should be the accountid portion of the target user's SteamID. If
 - `from_limited_account` - This is `true` if the message sender is a limited Steam account
 - `message` - The message text
 - `message_no_bbcode` - The message text without BBCode tags (if possible; may still contain BBCode for text that has no plaintext alternative, e.g. [flip])
+- `message_bbcode_parsed` - The chat message with [BBCode parsed](#parsed-bbcode)
 - `server_timestamp` - A `Date` object for this message's timestamp
 - `ordinal` - This message's ordinal
 - `local_echo` - This is `true` if this is a message you sent on another client that is being "echoed" to another client instance
