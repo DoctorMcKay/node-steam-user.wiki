@@ -10,12 +10,13 @@ can safely use `getContentServers`.
 
 ## Methods
 
-### getContentServers(callback)
+### getContentServers([appid, ]callback)
+- `appid` - Optional. If you know the AppID of the app you're trying to download, pass it here as some content servers only provide content for specific games.
 - `callback` - A function to be called when the requested data is available
     - `err` - An `Error` object on failure, or `null` on success
     - `servers` - An array of objects, each of which contains info about a content server
 
-Requests a list of 20 content servers from Steam for your current region. Can only be called after [`contentServersReady`](#contentserversready-1) has been emitted.
+Requests a list of 20 content servers from Steam for your current region.
 The first time this returns success, the list will be cached in memory indefinitely, and subsequent calls will return
 the cached data immediately in the callback.
 
@@ -154,10 +155,3 @@ the `encrypted_gid_2` value in those branches (in the data retrieved from `getPr
 You can use [`symmetricDecryptECB`](https://github.com/DoctorMcKay/node-steam-crypto#symmetricdecryptecbinput-sessionkey)
 in `@doctormckay/steam-crypto` to decrypt those values, which are manifest IDs. Just read the decrypted data as an
 unsigned little-endian 64-bit integer.
-
-## Events
-
-### contentServersReady
-
-Emitted when the preliminary content server list is received from Steam. You can't use `getContentServers` before this
-is emitted. When this is emitted, the [`contentServersReady`](#contentserversready) property is set to true.
