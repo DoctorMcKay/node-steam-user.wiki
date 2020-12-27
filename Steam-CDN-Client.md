@@ -44,10 +44,10 @@ Locally cached data expires after 14 days, after which time it will be re-reques
     - `token` - The requested auth token on success, as a string
     - `expires` - On success, this is the time when this token will expire, as a `Date` object
 
-**This is deprecated.** Steam no longer uses CDN auth tokens (although Valve has indicated that they may return in the future). This method returns an empty string immediately.
-
 Requests an auth token for a particular DepotID to be downloaded from a given content server. One token is required per
 depot and per content server. On success, the token will be cached in memory until it expires or the SteamUser disconnects.
+
+This token will usually be an empty string, but not always.
 
 ### getManifest(appID, depotID, manifestID, callback)
 - `appID` - The AppID of the app for which you want a manifest
