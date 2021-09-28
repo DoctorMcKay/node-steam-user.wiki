@@ -49,10 +49,29 @@ depot and per content server. On success, the token will be cached in memory unt
 
 This token will usually be an empty string, but not always.
 
-### getManifest(appID, depotID, manifestID, callback)
+### getManifestRequestCode(appID, depotID, manifestID, branchName[, branchPassword], callback)
+- `appID` - The AppID of the app for which you want a manifest request code
+- `depotID` - The ID of the depot for which you want a manifest request code
+- `manifestID` - The ID of the manifest for which you want a manifest request code
+- `branchName` - The name of the branch containing the manifest (use `public` for the default branch)
+- `branchPassword` - **NOT PRESENTLY WORKING** The password for the branch, if it's a private branch
+- `callback` - Called when the requested data is available
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - The response object
+        - `requestCode` - The manifest request code, as a string
+
+**v4.20.0 or later is required to use this method**
+
+Requests a manifest request code, to be used when downloading a manifest. This is currently not required, but may be in the future.
+
+[More info here](https://steamdb.info/blog/manifest-request-codes/)
+
+### getManifest(appID, depotID, manifestID[, branchName][, branchPassword], callback)
 - `appID` - The AppID of the app for which you want a manifest
 - `depotID` - The ID of the depot for which you want a manifest
 - `manifestID` - The ID of the manifest you want, as a string
+- `branchName` - Optional for now, but may become mandatory in the future. The name of the branch containing the manifest (use `public` for the default branch)
+- `branchPassword` - **NOT PRESENTLY WORKING** The password for the branch, if it's a private branch
 - `callback` - Called when the requested data is available
     - `err` - An `Error` object on failure, or `null` on success
     - `manifest` - The manifest, as an object
@@ -62,10 +81,11 @@ Performs the following:
 1. Retrieves a list of content servers (via `getContentServers`)
 2. Chooses a random content server from the list
 3. Retrieves a CDN auth token for the chosen content server
-4. Downloads the specified manifest from the chosen content server
-5. Decompresses the manifest
-6. Parses the manifest into an object
-7. If the filenames in the manifest are encrypted, retrieves the depot's decryption key (via `getDepotDecryptionKey`) and decrypts the filenames
+4. Retrieves a manifest request code, if a branch name was specified
+5. Downloads the specified manifest from the chosen content server
+6. Decompresses the manifest
+7. Parses the manifest into an object
+8. If the filenames in the manifest are encrypted, retrieves the depot's decryption key (via `getDepotDecryptionKey`) and decrypts the filenames
 
 A **manifest ID** is essentially a revision number. Every time a depot is updated, a new manifest ID is issued. You can
 download any manifest if you have its ID (and you own the app). A manifest contains a listing of all files in the depot,
@@ -75,6 +95,8 @@ their sizes, and metadata about the chunks which make them up.
 - `appID` - The AppID of the app for which you want a manifest
 - `depotID` - The ID of the depot for which you want a manifest
 - `manifestID` - The ID of the manifest you want, as a string
+- `branchName` - Optional for now, but may become mandatory in the future. The name of the branch containing the manifest (use `public` for the default branch)
+- `branchPassword` - **NOT PRESENTLY WORKING** The password for the branch, if it's a private branch
 - `callback` - Called when the requested data is available
     - `err` - An `Error` object on failure, or `null` on success
     - `manifest` - The manifest, as an object
