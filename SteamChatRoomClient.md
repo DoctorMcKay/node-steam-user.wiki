@@ -34,11 +34,14 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
     - [Chat Mentions](#chat-mentions)
     - [Server Message](#server-message)
 - [Methods](#methods-)
+    - [createGroup(\[inviteeSteamIDs\]\[, name\], callback)](#creategroupinviteesteamids-name-callback)
+    - [saveGroup(groupId, name\[, callback\])](#savegroupgroupid-name-callback)
+    - [joinGroup(groupId\[, inviteCode\], callback)](#joingroupgroupid-invitecode-callback)
+    - [leaveGroup(groupId\[, callback\])](#leavegroupgroupid-callback)
     - [getGroups(callback)](#getgroupscallback)
     - [setSessionActiveGroups(groupIDs, callback)](#setsessionactivegroupsgroupids-callback)
     - [getInviteLinkInfo(linkUrl, callback)](#getinvitelinkinfolinkurl-callback)
     - [getClanChatGroupInfo(clanSteamID, callback)](#getclanchatgroupinfoclansteamid-callback)
-    - [joinGroup(groupId\[, inviteCode\], callback)](#joingroupgroupid-invitecode-callback)
     - [inviteUserToGroup(groupId, steamId\[, callback\])](#inviteusertogroupgroupid-steamid-callback)
     - [createInviteLink(groupId\[, options\], callback)](#createinvitelinkgroupid-options-callback)
     - [getGroupInviteLinks(groupId, callback)](#getgroupinvitelinksgroupid-callback)
@@ -53,6 +56,7 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
     - [kickUserFromGroup(groupId, steamId\[, expireTime\]\[, callback\])](#kickuserfromgroupgroupid-steamid-expiretime-callback)
     - [getGroupBanList(groupId, callback)](#getgroupbanlistgroupid-callback)
     - [setGroupUserBanState(groupId, userSteamId, banState\[, callback\])](#setgroupuserbanstategroupid-usersteamid-banstate-callback)
+    - [setGroupUserRoleState(groupId, userSteamId, roleId, roleState\[, callback\])](#setgroupuserrolestategroupid-usersteamid-roleid-rolestate-callback)
     - [getActiveFriendMessageSessions(\[options\], callback)](#getactivefriendmessagesessionsoptions-callback)
     - [getFriendMessageHistory(friendSteamId\[, options\], callback)](#getfriendmessagehistoryfriendsteamid-options-callback)
     - [getChatMessageHistory(groupId, chatId\[, options\], callback)](#getchatmessagehistorygroupid-chatid-options-callback)
@@ -67,6 +71,9 @@ user.chat.sendFriendMessage("[U:1:46143802]", "Hello, world!");
     - [friendLeftConversationEcho](#friendleftconversationecho)
     - [chatMessage](#chatmessage)
     - [chatMessagesModified](#chatmessagesmodified)
+    - [chatRoomGroupSelfStateChange](#chatroomgroupselfstatechange)
+    - [chatRoomGroupMemberStateChange](#chatroomgroupmemberstatechange)
+    - [chatRoomGroupHeaderStateChange](#chatroomgroupheaderstatechange)
     - [chatRoomGroupRoomsChange](#chatroomgrouproomschange)
 
 ## Concepts [^](#table-of-contents)
@@ -339,6 +346,59 @@ The `accountid` should be the accountid portion of the target user's SteamID. If
 
 ## Methods [^](#table-of-contents)
 
+### createGroup([inviteeSteamIDs, ][name, ]callback)
+- `inviteeSteamIds` - An array of users to invite to this new group, as SteamID objects or strings that can parse into SteamIDs
+- `name` - A name for this group. Pass an empty string `''` to create an "ad-hoc" group chat (see below)
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - The response object
+        - `chat_group_id` - The ID of the newly-created chat room group
+        - `state` - A [Chat Room Group State](#chat-room-group-state) object
+        - `user_chat_state` - A [User Chat Room Group State](#user-chat-room-group-state) object
+
+**v4.21.0 or later is required to use this method**
+
+Creates a new chat room group.
+
+If you omit or pass an empty string for the `name`, this creates an "ad-hoc" group chat, the same as clicking the
++Friend button in a standard one-to-one friend chat. Unnamed "ad-hoc" group chats are special groups that contain only a
+single text channel, and can be "saved" and converted into a full-fledged chat room group by any user in the group chat
+via giving it a name (see [`saveGroup`](#savegroupgroupid-name-callback)). The user who initiated the group chat is the
+owner, but anyone can save the group, and they will then become the owner of the saved chat room group.
+
+### saveGroup(groupId, name[, callback])
+- `groupId` - The ID of the chat room group you want to save and convert into a full-fledged chat room group
+- `name` - The name for your new chat room group
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+
+**v4.21.0 or later is required to use this method**
+
+Converts an "ad-hoc" multi-user group chat into a full-fledged chat room group, which can contain multiple channels.
+Anyone in a group chat can save it, not just the owner of the group chat. Upon saving, you will become the owner of the
+saved chat room group.
+
+### joinGroup(groupId[, inviteCode], callback)
+- `groupId` - The chat group ID you want to join (`group_summary.chat_group_id` in `getInviteLinkInfo` response)
+- `inviteCode` - The invite code you were provided to join this group. Not necessary if you're joining the chat room for a Steam group you have access to, or if you were invited directly through Steam.
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - The response object
+        - `state` - A [Chat Room Group State](#chat-room-group-state) object
+        - `user_chat_state` - A [User Chat Room Group State](#user-chat-room-group-state) object
+
+Requests to join a chat room group. If the provided group ID or invite code are not valid, you will get an `Error` with
+message `"Invalid group ID or invite code"`. If you are banned, you will get an `Error` with message `"Banned"`.
+
+### leaveGroup(groupId[, callback])
+- `groupId` - The chat group ID you want to leave
+- `callback` - Optional. Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+
+**v4.21.0 or later is required to use this method**
+
+Leaves a chat room group you have previously joined.
+
 ### getGroups(callback)
 - `callback` - Called when the request completes
     - `err` - An `Error` object on failure, or `null` on success
@@ -360,6 +420,9 @@ Returns a list of all chat room groups you are a member of.
 
 Tells Steam which chat room groups you have open in your current client session. The official client sends this when a
 chat room group is opened or closed. Also returns [Chat Room Group State](#chat-room-group-state) data.
+
+You will only get some events (like [`chatRoomGroupMemberStateChange`](#chatroomgroupmemberstatechange)) for groups that
+you have set as active.
 
 ### getInviteLinkInfo(linkUrl, callback)
 - `linkUrl` - The full invite link URL for a group chat (e.g. `https://s.team/chat/abcdefg`)
@@ -386,18 +449,6 @@ Gets details about a chat room group from an invite link. If the provided invite
 Get details about a clan (Steam group)'s chat room group. The returned summary includes the group's chat room group ID,
 which you can use with [joinGroup](#joingroupgroupid-invitecode-callback) to join that group chat. You do not need
 an invite code to join a Steam group chat that you have access to.
-
-### joinGroup(groupId[, inviteCode], callback)
-- `groupId` - The chat group ID you want to join (`group_summary.chat_group_id` in `getInviteLinkInfo` response)
-- `inviteCode` - The invite code you were provided to join this group. Not necessary if you're joining the chat room for a Steam group you have access to.
-- `callback` - Called when the request completes
-    - `err` - An `Error` object on failure, or `null` on success
-    - `response` - The response object
-        - `state` - A [Chat Room Group State](#chat-room-group-state) object
-        - `user_chat_state` - A [User Chat Room Group State](#user-chat-room-group-state) object
-
-Requests to join a chat room group. If the provided group ID or invite code are not valid, you will get an `Error` with
-message `"Invalid group ID or invite code"`.
 
 ### inviteUserToGroup(groupId, steamId[, callback])
 - `groupId` - The chat group ID you want to invite a friend to
@@ -565,6 +616,21 @@ Retrieves the ban list for a chat room group, provided you have access to do so.
 
 Bans or unbans a user from a chat room group, provided you have access to do so.
 
+### setGroupUserRoleState(groupId, userSteamId, roleId, roleState[, callback])
+- `groupId` - The ID of the chat room group you want to manage someone's roles in
+- `userSteamId` - The SteamID of the user who you want to manage roles on, as a `SteamID` object or a string that can parse into one
+- `roleId` - The ID of the role you want to manage
+- `roleState` - `true` to add the role, or `false` to remove it
+- `callback` - Optional. Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+
+**v4.21.0 or later is required to use this method**
+
+Adds or removes a role on a user in a chat room group, provided you have access to do so.
+
+If you try to add a role that a user already has, you will get the error [`DuplicateRequest`](https://steamerrors.com/29).  
+If you try to remove a role that a user doesn't have, you will get the error [`NoMatch`](https://steamerrors.com/42).
+
 ### getActiveFriendMessageSessions([options], callback)
 - `options` - Optional. An object containing zero or more of these properties:
 	- `conversationsSince` - Either a `Date` object or a number containing a Unix timestamp. If passed, only sessions that have had a message sent since this time are returned.
@@ -707,6 +773,43 @@ Emitted when a message is sent to a chat room you're in.
         - `deleted` - Boolean determining if the message was deleted
 
 Emitted when chat messages are modified (deleted) in a chat room you're in.
+
+### chatRoomGroupSelfStateChange
+- `details` - An object containing these properties
+    - `chat_group_id` - The ID of the chat room group in question
+    - `user_action` - What happened to us in this group, from the [EChatRoomMemberStateChange enum](https://github.com/DoctorMcKay/node-steam-user/blob/master/enums/EChatRoomMemberStateChange.js)
+    - `user_chat_group_state` - A [User Chat Room Group State](#user-chat-room-group-state) object
+    - `group_summary` - A [Chat Room Group Summary](#chat-room-group-summary) object
+
+**v4.21.0 or later is required to use this event**
+
+Emitted when we are invited to a chat room group and when we join, leave, or are kicked or banned from a chat room group.
+All other self-state change notifications in `EChatRoomMemberStateChange` are delivered via
+[`chatRoomGroupMemberStateChange`](#chatroomgroupmemberstatechange).
+
+If you have just joined a group and you want to receive [`chatRoomGroupMemberStateChange`](#chatroomgroupmemberstatechange)
+events, make sure you call [`setSessionActiveGroups`](#setsessionactivegroupsgroupids-callback).
+
+### chatRoomGroupMemberStateChange
+- `details` - An object containing these properties
+    - `chat_group_id` - The ID of the chat room group in which this change took place
+    - `member` - A [Chat Room Member](#chat-room-member) object for the member that was changed
+    - `change` - A value from the [EChatRoomMemberStateChange enum](https://github.com/DoctorMcKay/node-steam-user/blob/master/enums/EChatRoomMemberStateChange.js)
+
+**v4.21.0 or later is required to use this event**
+
+Emitted when the state of a chat room group member changes, for example when a member leaves or is invited.
+
+This event is only sent for chat room groups that you have [set as active](#setsessionactivegroupsgroupids-callback).
+
+### chatRoomGroupHeaderStateChange
+- `details` - An object containing these properties
+    - `chat_group_id` - The ID of the chat room group whose metadata changed
+    - `header_state` - A [Chat Room Group Header State](#chat-room-group-header-state) object
+
+**v4.21.0 or later is required to use this event**
+
+Emitted when a chat room group's header (metadata) changes, including group chat name, tagline, avatar, or roles.
 
 ### chatRoomGroupRoomsChange
 - `details` - An object containing these properties
