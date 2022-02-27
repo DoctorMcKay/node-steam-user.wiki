@@ -26,7 +26,21 @@ the times when the ticket was generated and when it expires, the licenses you ow
 own, and a signature.
 
 Since this part of the ticket is signed, has an expiration date, and can be reused, there's no need to send it to Steam
-for validation, so it's validated locally. 
+for validation, so it's validated locally.
+
+## WebAPI Validation
+
+In addition to validating session tickets using a Steam client, you can also validate session tickets using the Steam
+WebAPI. To do so, you should hex-encode the **entire** session ticket (not just the `authTicket` portion) and send it
+to the [ISteamUserAuth/AuthenticateUserTicket](https://partner.steamgames.com/doc/webapi/ISteamUserAuth#AuthenticateUserTicket)
+WebAPI method.
+
+Example:
+
+```js
+let {sessionTicket} = await steamUser.createAuthSessionTicket(480);
+let apiCheckUrl = 'https://api.steampowered.com/ISteamUserAuth/AuthenticateUserTicket/v0001/?key=STEAM_API_KEY&appid=480&ticket=' + sessionTicket.toString('hex');
+```
 
 ## Static Methods
 
@@ -113,16 +127,22 @@ ticket's `userData`.
 
 ## Methods
 
-### getAuthSessionTicket(appid, callback)
+### createAuthSessionTicket(appid, callback)
 - `appid` - The ID of the app you want a ticket for
 - `callback` - A function to be called when the ticket is available
-	- `err` - An `Error` object on failure, or `null` on success
-	- `ticket` - A `Buffer` containing the requested appticket
-	
-The returned ticket contains everything you need and should be sent verbatim to your partner (i.e. a game server or P2P client).  
-Note that the ticket itself may not be usable if you aren't marked as in-game for the specified app on Steam.
+    - `err` - An `Error` object on failure, or `null` on success
+    - `sessionTicket` - A `Buffer` containing the requested session ticket
 
-Once you're done with the ticket, you should cancel it using `cancelAuthTicket`.
+Creates and activates a new session ticket. The returned ticket contains everything you need and should be sent verbatim
+to your partner (i.e. a game server or P2P client). Note that the ticket itself may not be usable if you aren't marked
+as in-game for the specified app on Steam.
+
+Each ticket may only be used once. If you're authenticating in a P2P scheme, you'll need to create a new ticket for
+every peer.
+
+Once you're done with the ticket, you should cancel it using [`cancelAuthSessionTickets`](#cancelauthsessionticketsappid-gctokens-callback).
+If you want to cancel a specific ticket and not all outstanding tickets, you can [parse](#parseappticketticket) this
+ticket to get the GC Token out of it.
 
 ### getAppOwnershipTicket(appid, callback)
 - `appid` - The ID of the app you want an ownership ticket for
@@ -131,7 +151,7 @@ Once you're done with the ticket, you should cancel it using `cancelAuthTicket`.
 	- `ticket` - A `Buffer` containing the requested ownership ticket
 
 Gets an app ownership ticket. You can't use this to authenticate with game servers, but you could use this to prove to
-someone that you own an app. Chances are, you don't want this. This is used internally by `getAuthSessionTicket`.
+someone that you own an app. Chances are, you don't want this. This is used internally by `createAuthSessionTicket`.
 
 If you have local file storage enabled, this will save your ownership tickets to disk (unless you set the `saveAppTickets`
 steam-user option to `false`). If present and not expired, they will be supplied from disk whenever possible.
@@ -142,26 +162,94 @@ might not contain information about that DLC.
 Ownership tickets can be parsed with `parseAppTicket` but the result will be missing some properties that are contained
 in other ticket sections, since ownership tickets aren't full app tickets.
 
-### cancelAuthTicket(appid, callback)
-- `appid` - The ID of the app you want to cancel your ticket(s) for
-- `callback` - Optional. Called when Steam acknowledges the canceling.
-	- `err` - An `Error` object on failure, or `null` on success
+### activateAuthSessionTickets(appid, tickets[, callback])
+- `appid` - The ID of the app you want to activate tickets for
+- `tickets` - An array of `Buffer`s containing tickets as returned by [`createAuthSessionTicket`](#createauthsessionticketappid-callback). All tickets must match the specified app ID.
+- `callback` - Optional. Called when Steam acknowledges the activation, although at this point the ticket hasn't been validated.
+    - `err` - An `Error` object on failure, or `null` on success
 
-Cancels **all outstanding app tickets** for the specified app (and perhaps for all games, that's untested).  
-You should call this when you're done with your auth session so someone can't steal your ticket.
+Activates one or more session tickets that we received from another user. Prior to sending the ticket to Steam for
+validation, this first checks the signature and expiration date in the ownership ticket, and validates to make sure the
+AppID in the ticket matches the `appid` you provided.
+
+Provided local checks pass, this then sends the ticket to Steam for validation. You'll receive the validation result in
+the [`authTicketValidation`](#authticketvalidation) event.
+
+If you try to activate a ticket that you've already activated and haven't yet canceled, then the ticket is silently ignored.
+If you try to activate a ticket that matches an already-existing AppID/SteamID auth session, then the previous session
+is automatically [ended](#endauthsessionsappid-steamids-callback).
+
+### cancelAuthSessionTickets(appid[, gcTokens][, callback])
+- `appid` - The ID of the app you want to cancel your ticket(s) for
+- `gcTokens` - An array of GC Tokens for the tickets you want to cancel. Omit or null to cancel all outstanding tickets.
+- `callback` - Optional. Called when Steam acknowledges the canceling.
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - A response object
+		- `canceledTicketCount` - The count of how many session tickets were canceled in this request
+
+Cancels our issued session tickets for the specified app. If you provide an array of `gcTokens`, then this only cancels
+the matching tickets and not all tickets. You should call this when you're done with your auth session. When a ticket is
+canceled, any party that activated and validated your ticket will be notified that it is now canceled.
 
 This doesn't affect the app ownership ticket that was used in this app ticket. Ownership tickets cannot be canceled and
 only become invalidated when they expire.
 
+### endAuthSessions(appid[, steamIDs][, callback])
+- `appid` - The ID of the app you want to end auth sessions for
+- `steamIDs` - Optionally pass some `SteamID` objects (or strings that can parse into them) to restrict which sessions you want to end. Omit or pass `null` to end all active auth sessions for the app.
+- `callback` - Optional. Called when Steam acknowledges the request.
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - A response object
+        - `canceledTicketCount` - The count of how many sessions were ended in this request
+
+Ends our auth sessions with other users. Once ended, we will no longer receive notifications when users' auth session
+tickets are canceled or otherwise invalidated. If we've already been notified that a ticket was canceled or invalidated,
+the session was already automatically ended.
+
+This does not cancel your own session tickets. If you're leaving a game, you should call both `endAuthSessions` and
+[`cancelAuthSessionTickets`](#cancelauthsessionticketsappid-gctokens-callback).
+
+### getActiveAuthSessionTickets()
+
+Synchronously returns an array of objects which represent active session tickets. Each object in the array has these
+properties:
+
+- `appID` - The ID of the app to which this ticket belongs
+- `steamID` - A `SteamID` object representing the user to whom this ticket belongs. Might be your own SteamID if this is your own ticket.
+- `ticketCrc` - A number containing the CRC of the auth ticket from this session ticket (the auth ticket is the only part that's sent to Steam).
+- `gcToken` - The GC Token contained in this ticket. Can be used to uniquely identify tickets.
+- `validated` - A boolean indicating whether this ticket has been validated by Steam yet or not. If `false`, treat the data contained in this ticket as untrusted and possibly spoofed.
+
 ## Events
 
-### authTicketStatus
+### authTicketValidation
 - `status` - An object containing these properties:
-	- `steamID` - A `SteamID` object containing the ticket owner's SteamID (always yours)
-	- `appOwnerSteamID` - A `SteamID` object containing the app owner's SteamID (usually yours but might not be if you're using family sharing)
-	- `appID` - The AppID of the app for which your ticket is being validated
-	- `ticketCrc` - The CRC32 of the ticket in question
-	- `state` - A value from some enum I'm not sure about right now
-	- `authSessionResponse` - A value from the `EAuthSessionResponse` enum
+    - `steamID` - A `SteamID` object containing the ticket owner's SteamID
+    - `appOwnerSteamID` - A `SteamID` object containing the app owner's SteamID (usually the ticket owner, but might not be if they're using family sharing)
+    - `appID` - The AppID of the app for which the ticket is being validated
+    - `ticketCrc` - The CRC32 of the ticket in question
+    - `ticketGcToken` - The GC Token contained in the ticket in question
+    - `state` - A value from some enum I'm not sure about right now
+    - `authSessionResponse` - A value from the [`EAuthSessionResponse`](https://github.com/DoctorMcKay/node-steam-user/blob/master/enums/EAuthSessionResponse.js) enum
 
-Emitted when the status of your auth ticket changes, for example when it's validated by a server or peer.
+Emitted when Steam sends back a validation result for an activated ticket belonging to someone else.
+
+If the `authSessionResponse` is `OK`, then the ticket was successfully validated. If it's any other value, then the auth
+session has been implicitly canceled and there's no need to call [`endAuthSession`](#endauthsessionsappid-steamids-callback)
+for this session.
+
+This event might be emitted multiple times with the same value, so your code should be robust enough to handle such
+cases. This event could possibly be emitted before the callback fires or promise resolves in
+[`activateAuthSessionTickets`](#activateauthsessionticketsappid-tickets-callback).
+
+This might be emitted with a different `authSessionResponse` value even after you get back `OK`. For example, you might
+get `UserNotConnectedToSteam` if the user disconnects from Steam, or `AuthTicketCanceled` if they cancel their ticket.
+In such cases, the auth session is implicitly canceled and you should treat the user as though they're now unauthenticated
+(usually by kicking them from the session).
+
+### authTicketStatus
+
+Emitted when a ticket we created is validated by someone else. This event has the same format as [`authTicketValidation`](#authticketvalidation),
+except the `steamID` property will be the SteamID of the user who validated our ticket. This might be an individual Steam
+account, a gameserver account, or an invalid SteamID (`{universe: 1, type: 0, instance: 1, accountid: 1}`) if the ticket
+was [validated by the WebAPI](#webapi-validation).
