@@ -1,6 +1,9 @@
 As of v3.16.0, a `SteamUser` can interact with Steam's CDN and download content.
 **This is currently experimental.**
 
+Code examples:
+- [Download manifest for a password-protected beta branch](https://github.com/DoctorMcKay/node-steam-user/blob/master/examples/betamanifestdownloader.js)
+
 ## Properties
 
 ### contentServersReady
@@ -54,7 +57,7 @@ This token will usually be an empty string, but not always.
 - `depotID` - The ID of the depot for which you want a manifest request code
 - `manifestID` - The ID of the manifest for which you want a manifest request code
 - `branchName` - The name of the branch containing the manifest (use `public` for the default branch)
-- `branchPassword` - **NOT PRESENTLY WORKING** The password for the branch, if it's a private branch
+- `branchPassword` - The password for the branch, if it's a private branch
 - `callback` - Called when the requested data is available
     - `err` - An `Error` object on failure, or `null` on success
     - `response` - The response object
@@ -62,7 +65,7 @@ This token will usually be an empty string, but not always.
 
 **v4.20.0 or later is required to use this method**
 
-Requests a manifest request code, to be used when downloading a manifest. This is currently not required, but may be in the future.
+Requests a manifest request code, to be used when downloading a manifest.
 
 [More info here](https://steamdb.info/blog/manifest-request-codes/)
 
@@ -70,8 +73,8 @@ Requests a manifest request code, to be used when downloading a manifest. This i
 - `appID` - The AppID of the app for which you want a manifest
 - `depotID` - The ID of the depot for which you want a manifest
 - `manifestID` - The ID of the manifest you want, as a string
-- `branchName` - Optional for now, but may become mandatory in the future. The name of the branch containing the manifest (use `public` for the default branch)
-- `branchPassword` - **NOT PRESENTLY WORKING** The password for the branch, if it's a private branch
+- `branchName` - The name of the branch containing the manifest (use `public` for the default branch)
+- `branchPassword` - Optional. The password for the branch, if it's a private branch
 - `callback` - Called when the requested data is available
     - `err` - An `Error` object on failure, or `null` on success
     - `manifest` - The manifest, as an object
@@ -80,8 +83,8 @@ Performs the following:
 
 1. Retrieves a list of content servers (via `getContentServers`)
 2. Chooses a random content server from the list
-3. Retrieves a CDN auth token for the chosen content server
-4. Retrieves a manifest request code, if a branch name was specified
+3. Retrieves a CDN auth token for the chosen content server, if the content server needs one
+4. Retrieves a manifest request code
 5. Downloads the specified manifest from the chosen content server
 6. Decompresses the manifest
 7. Parses the manifest into an object
@@ -95,11 +98,11 @@ their sizes, and metadata about the chunks which make them up.
 - `appID` - The AppID of the app for which you want a manifest
 - `depotID` - The ID of the depot for which you want a manifest
 - `manifestID` - The ID of the manifest you want, as a string
-- `branchName` - Optional for now, but may become mandatory in the future. The name of the branch containing the manifest (use `public` for the default branch)
-- `branchPassword` - **NOT PRESENTLY WORKING** The password for the branch, if it's a private branch
+- `branchName` - The name of the branch containing the manifest (use `public` for the default branch)
+- `branchPassword` - Optional. The password for the branch, if it's a private branch
 - `callback` - Called when the requested data is available
     - `err` - An `Error` object on failure, or `null` on success
-    - `manifest` - The manifest, as an object
+    - `manifest` - The manifest, as a `Buffer`
 
 Same as `getManifest`, but stops after step 5 (e.g. decompresses the manifest but doesn't parse it).
 
@@ -115,7 +118,7 @@ Same as `getManifest`, but stops after step 5 (e.g. decompresses the manifest bu
 Performs the following:
 
 1. If `contentServer` was not provided, retrieves the content server list (via `getContentServers`) and chooses a random one
-2. Retrieves a CDN auth token for the specified appID and content server
+2. Retrieves a CDN auth token for the specified appID and content server, if the content server needs one
 3. Retrieves the depot's decryption key
 4. Downloads the chunk data from the chosen content server
 5. Decrypts the downloaded data
@@ -126,7 +129,7 @@ Performs the following:
 - `appID` - The AppID of the app from which you want a file
 - `depotID` - The ID of the depot from which you want a file
 - `fileManifest` - Should be an object from the `files` array of a manifest, as-is
-- `outputFilePath` - Optional. If you want to write this file to disk, this should be a string containing the desired destination path (all directories must exist). If the file already exists, it will be overwritten. If omitted, then the downloaded file will be stored in memory.
+- `outputFilePath` - Optional. If you want to write this file to disk, this should be a string containing the desired destination path (all parent directories must exist). If the file already exists, it will be overwritten. If omitted, then the downloaded file will be stored in memory.
 - `callback` - See below
     - `err` - An `Error` object on failure, or `null` on success
     - `response` - The response object
@@ -158,8 +161,8 @@ what type of event has occurred. Possible events are:
 	- `bytesDownloaded` - How many bytes have been downloaded so far
 	- `totalSizeBytes` - The total size of the file in bytes
 - `complete` - If the callback is invoked with this type of event, the download is complete. No more progress events will be emitted. These properties are defined:
-	- `file` - Iff you aren't streaming this download to a file on disk, this is a `Buffer` containing the downloaded file
-	
+	- `file` - If and only if you aren't streaming this download to a file on disk, this is a `Buffer` containing the downloaded file
+
 The `Promise` returned by this method will also be fulfilled for a `complete` event, with the same data as the callback.
 If an error occurs, the `Promise` will be rejected and the callback (if provided) will be invoked with an `Error` event
 as its first argument.
