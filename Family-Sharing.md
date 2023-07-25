@@ -67,9 +67,7 @@ Retrieves a list of devices that are authorized to share your library.
     - `response` - The response object
         - `deviceToken` - The newly-authorize device's sharing device token
 
-Authorizes the local device for family sharing. The "local device" is defined as the sentry file currently being used,
-so in order to effectively use family sharing, you will need to either set the `singleSentryfile` option to `true` or
-manually set your own sentry file with `setSentry()`.
+Authorizes the local device for family sharing. How "local device" is defined is presently unknown, and should be explored.
 
 ### deauthorizeSharingDevice(deviceToken[, callback])
 - `deviceToken` - Either a string containing the device token of the device you want to deauthorize, or an object containing a `deviceToken` property
@@ -86,11 +84,6 @@ Activates a sharing authorization on the local machine. If this succeeds, the `l
 both your directly-owned licenses and the licenses you have received from this family sharing authorization. Licenses
 obtained from sharing will have their `owner_id` property equal to the SteamID accountid of the account which owns
 the license.
-
-In order for this to succeed, you must be logged on using the same sentry file you were using when you authorized the
-machine. Therefore, you should use either the `singleSentryfile` option or the `setSentry()` method both when
-authorizing and when activating the authorization, since by default `steam-user` will use a unique sentry file for each
-account.
 
 ### deactivateSharingAuthorization()
 
