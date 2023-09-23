@@ -11,13 +11,19 @@ Upgrade your Node.js runtime to at least version 14.0.0.
 
 ### setSentry()
 
-Sentry files are no longer used for authentication. To avoid needing to supply an email Steam Guard code every time you log on, either store and use a refresh token or store and use a machine auth token.
+Sentry files are no longer used for authentication. To avoid needing to supply an email Steam Guard code every time you
+log on, either store and use a refresh token or store and use a machine auth token.
 
 #### Using Refresh Tokens
 
-The first time you log on with your username and password to an account that's using email-based Steam Guard, you will need to supply an email code using the `authCode` option to [`logOn()`](https://github.com/DoctorMcKay/node-steam-user/tree/master#logondetails), by listening for the [`steamGuard`](https://github.com/DoctorMcKay/node-steam-user/tree/master#steamguard) event, or by entering it into stdin when prompted (which only happens if no event listeners are attached to the `steamGuard` event). Once successfully logged on, the [`refreshToken`](https://github.com/DoctorMcKay/node-steam-user/tree/master#refreshtoken) event will be emitted, which gives you a refresh token that you can use for subsequent calls to `logOn()`.
+The first time you log on with your username and password to an account that's using email-based Steam Guard, you will
+need to supply an email code using the `authCode` option to [`logOn()`](https://github.com/DoctorMcKay/node-steam-user/tree/master#logondetails), by listening for the [`steamGuard`](https://github.com/DoctorMcKay/node-steam-user/tree/master#steamguard)
+event, or by entering it into stdin when prompted (which only happens if no event listeners are attached to the
+`steamGuard` event). Once successfully logged on, the [`refreshToken`](https://github.com/DoctorMcKay/node-steam-user/tree/master#refreshtoken) event will be emitted, which gives you a
+refresh token that you can use for subsequent calls to `logOn()`.
 
-If you enable the [`renewRefreshTokens`](https://github.com/DoctorMcKay/node-steam-user/tree/master#renewrefreshtokens) option, then steam-user will automatically attempt to renew your refresh token before it expires.
+If you enable the [`renewRefreshTokens`](https://github.com/DoctorMcKay/node-steam-user/tree/master#renewrefreshtokens) option, then steam-user will automatically attempt to renew your refresh
+token before it expires.
 
 ```js
 import SteamUser from 'steam-user';
@@ -51,9 +57,15 @@ user.on('refreshToken', function(token) {
 
 #### Using Machine Auth Tokens
 
-Just like in prior versions of steam-user, the module will automatically save machine auth tokens to your disk and use them for subsequent login attempts. If you want to disable this behavior and manage your machine auth tokens manually, set the `dataDirectory` option to null.
+Just like in prior versions of steam-user, the module will automatically save machine auth tokens to your disk and use
+them for subsequent login attempts. If you want to disable this behavior and manage your machine auth tokens manually,
+set the `dataDirectory` option to null.
 
-The first time you log on with your username and password to an account that's using email-based Steam Guard, you will need to supply an email code using the `authCode` option to [`logOn()`](https://github.com/DoctorMcKay/node-steam-user/tree/master#logondetails), by listening for the [`steamGuard`](https://github.com/DoctorMcKay/node-steam-user/tree/master#steamguard) event, or by entering it into stdin when prompted (which only happens if no event listeners are attached to the `steamGuard` event). Once successfully logged on, the [`machineAuthToken`](https://github.com/DoctorMcKay/node-steam-user/tree/master#machineauthtoken) event will be emitted, which gives you a machine auth token that you can use for subsequent calls to `logOn()`.
+The first time you log on with your username and password to an account that's using email-based Steam Guard, you will
+need to supply an email code using the `authCode` option to [`logOn()`](https://github.com/DoctorMcKay/node-steam-user/tree/master#logondetails), by listening for the [`steamGuard`](https://github.com/DoctorMcKay/node-steam-user/tree/master#steamguard)
+event, or by entering it into stdin when prompted (which only happens if no event listeners are attached to the
+`steamGuard` event). Once successfully logged on, the [`machineAuthToken`](https://github.com/DoctorMcKay/node-steam-user/tree/master#machineauthtoken) event will be emitted, which gives you
+a machine auth token that you can use for subsequent calls to `logOn()`.
 
 ```js
 import SteamUser from 'steam-user';
