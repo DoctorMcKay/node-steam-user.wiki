@@ -107,6 +107,21 @@ Use [`machineAuthToken`](https://github.com/DoctorMcKay/node-steam-user/tree/mas
 
 Use refresh tokens, as described [above](#using-refresh-tokens).
 
+In March 2023, Steam stopped issuing new login keys (since they aren't used with the new auth system). In v4.28.0,
+steam-user started fetching refresh tokens when you passed `rememberPassword: true` in `logOn()`. Those refresh tokens
+were then passed to the `loginKey` event as if they were login keys, in order to allow old consumer apps that relied on
+refresh tokens to keep working.
+
+If you're presently using login keys, you should be able to modernize by simply making four changes:
+
+1. Rename the `loginKey` event to `refreshToken`
+2. Rename the `loginKey` prop in `logOn()` to `refreshToken`
+3. Remove the `accountName` prop in `logOn()` when using a refresh token
+	- The old system of login keys required that you pass an account name when using a login key. With refresh tokens,
+      it is instead required that you **do not** pass an account name.
+4. Remove the `rememberPassword` prop in `logOn()`
+    - This option has been removed. Refresh tokens are always used when logging on.
+
 ## Removed legacy authentication
 
 Modern authentication covers all use-cases, and the API works the same between the two auth schemes.
