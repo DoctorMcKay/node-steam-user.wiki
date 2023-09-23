@@ -8,7 +8,7 @@ Upgrade your Node.js runtime to at least version 14.0.0.
 
 ### setSentry()
 
-Sentry files are no longer used for authentication. To avoid needing to supply an email Steam Guard code every time you log on, either store and use a [refresh token]() or store and use a machine auth token.
+Sentry files are no longer used for authentication. To avoid needing to supply an email Steam Guard code every time you log on, either store and use a refresh token or store and use a machine auth token.
 
 #### Using Refresh Tokens
 
