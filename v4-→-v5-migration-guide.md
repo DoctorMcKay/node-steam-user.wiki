@@ -112,14 +112,15 @@ steam-user started fetching refresh tokens when you passed `rememberPassword: tr
 were then passed to the `loginKey` event as if they were login keys, in order to allow old consumer apps that relied on
 refresh tokens to keep working.
 
-If you're presently using login keys, you should be able to modernize by simply making four changes:
+If you're presently using login keys, you should be able to modernize by simply making five changes:
 
-1. Rename the `loginKey` event to `refreshToken`
-2. Rename the `loginKey` prop in `logOn()` to `refreshToken`
-3. Remove the `accountName` prop in `logOn()` when using a refresh token
+1. Enable the `renewRefreshTokens` option
+2. Rename the `loginKey` event to `refreshToken`
+3. Rename the `loginKey` prop in `logOn()` to `refreshToken`
+4. Remove the `accountName` prop in `logOn()` when using a refresh token
 	- The old system of login keys required that you pass an account name when using a login key. With refresh tokens,
       it is instead required that you **do not** pass an account name.
-4. Remove the `rememberPassword` prop in `logOn()`
+5. Remove the `rememberPassword` prop in `logOn()`
     - This option has been removed. Refresh tokens are always used when logging on.
 
 ## Removed legacy authentication
