@@ -1,3 +1,6 @@
+[v5 release notes](https://github.com/DoctorMcKay/node-steam-user/releases/tag/v5.0.0)  
+[v5 pull request](https://github.com/DoctorMcKay/node-steam-user/pull/450)
+
 This document lists all breaking changes present in steam-user v5, and what you should do to modernize your code.
 
 ## Now requires Node.js v14 or later (up from v8)
