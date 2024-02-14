@@ -110,7 +110,7 @@ Use refresh tokens, as described [above](#using-refresh-tokens).
 In March 2023, Steam stopped issuing new login keys (since they aren't used with the new auth system). In v4.28.0,
 steam-user started fetching refresh tokens when you passed `rememberPassword: true` in `logOn()`. Those refresh tokens
 were then passed to the `loginKey` event as if they were login keys, in order to allow old consumer apps that relied on
-refresh tokens to keep working.
+login keys to keep working.
 
 If you're presently using login keys, you should be able to modernize by simply making five changes:
 
