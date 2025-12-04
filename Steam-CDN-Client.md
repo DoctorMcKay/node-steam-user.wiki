@@ -4,6 +4,16 @@ As of v3.16.0, a `SteamUser` can interact with Steam's CDN and download content.
 Code examples:
 - [Download manifest for a password-protected beta branch](https://github.com/DoctorMcKay/node-steam-user/blob/master/examples/betamanifestdownloader.js)
 
+## Improving Performance
+
+Newer apps use LZMA compression on the Steam CDN. steam-user will handle decompressing the LZMA data for you, but if you
+want to improve performance and you're willing to install native dependencies, you can install the optional
+`lzma-native` package. This will allow steam-user to use native code for LZMA decompression, which is significantly
+faster than the pure-JavaScript implementation.
+
+Just install `lzma-native` in your project alongside `steam-user`, and steam-user will automatically use it. No other
+changes are needed.
+
 ## Properties
 
 ### contentServersReady
